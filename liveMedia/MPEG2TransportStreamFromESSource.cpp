@@ -169,11 +169,13 @@ InputESSourceRecord
 InputESSourceRecord::~InputESSourceRecord() {
   Medium::close(fInputSource);
   delete[] fInputBuffer;
+  fInputBuffer = NULL;
   delete fNext;
 }
 
 void InputESSourceRecord::askForNewData() {
   if (fInputBufferInUse) return;
+  if (NULL == fInputBuffer) return;
 
   if (fInputBufferBytesAvailable == 0) {
     // Reset our buffer, by adding a simple PES header at the start:
